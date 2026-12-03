@@ -1,0 +1,9 @@
+tn\esen\stats\repository\InternshipRepository.class
+tn\esen\stats\model\StudentRecord.class
+tn\esen\stats\repository\CompanyRepository.class
+tn\esen\stats\repository\StudentRepository.class
+tn\esen\stats\controller\StatsController.class
+tn\esen\stats\model\InternshipRecord$Status.class
+tn\esen\stats\model\InternshipRecord.class
+tn\esen\stats\StatsApplication.class
+tn\esen\stats\model\CompanyRecord.class
