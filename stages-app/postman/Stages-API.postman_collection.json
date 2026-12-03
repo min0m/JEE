@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "University Internship Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "REST endpoints for App A (Tomcat, port 8080) and App B (Spring Boot, port 8081)."
+  },
+  "variable": [
+    { "key": "appA", "value": "http://localhost:8080/stages-app" },
+    { "key": "appB", "value": "http://localhost:8081" },
+    { "key": "internshipId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Get all internships",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{appA}}/api/conventions", "host": ["{{appA}}"], "path": ["api", "conventions"] }
+      }
+    },
+    {
+      "name": "Filter internships by program and status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{appA}}/api/conventions?program=3BIS&status=APPROVED",
+          "host": ["{{appA}}"], "path": ["api", "conventions"],
+          "query": [{"key": "program", "value": "3BIS"}, {"key": "status", "value": "APPROVED"}]
+        }
+      }
+    },
+    {
+      "name": "Get internship by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{appA}}/api/conventions/{{internshipId}}", "host": ["{{appA}}"], "path": ["api", "conventions", "{{internshipId}}"] }
+      }
+    },
+    {
+      "name": "Create internship (becomes PENDING)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subject\": \"Spring Boot integration project\",\n  \"startDate\": \"2027-01-10\",\n  \"endDate\": \"2027-06-10\",\n  \"monthlyAllowance\": 750.00,\n  \"studentId\": 1,\n  \"companyId\": 1\n}"
+        },
+        "url": { "raw": "{{appA}}/api/conventions", "host": ["{{appA}}"], "path": ["api", "conventions"] }
+      }
+    },
+    {
+      "name": "Approve internship (requires both supervisors)",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": { "mode": "raw", "raw": "{\n  \"academicSupervisorId\": 1,\n  \"companySupervisorId\": 3\n}" },
+        "url": { "raw": "{{appA}}/api/conventions/{{internshipId}}/approve", "host": ["{{appA}}"], "path": ["api", "conventions", "{{internshipId}}", "approve"] }
+      }
+    },
+    {
+      "name": "Update internship",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": { "mode": "raw", "raw": "{\n  \"subject\": \"Updated subject\",\n  \"startDate\": \"2027-01-10\",\n  \"endDate\": \"2027-06-10\",\n  \"monthlyAllowance\": 800.00\n}" },
+        "url": { "raw": "{{appA}}/api/conventions/{{internshipId}}", "host": ["{{appA}}"], "path": ["api", "conventions", "{{internshipId}}"] }
+      }
+    },
+    {
+      "name": "Delete internship",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "{{appA}}/api/conventions/{{internshipId}}", "host": ["{{appA}}"], "path": ["api", "conventions", "{{internshipId}}"] }
+      }
+    },
+    {
+      "name": "Statistics by status (App B)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{appB}}/stats/conventions-par-statut", "host": ["{{appB}}"], "path": ["stats", "conventions-par-statut"] }
+      }
+    },
+    {
+      "name": "Statistics by program (App B)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{appB}}/stats/by-program?status=APPROVED", "host": ["{{appB}}"], "path": ["stats", "by-program"],
+          "query": [{"key": "status", "value": "APPROVED"}]
+        }
+      }
+    },
+    {
+      "name": "Statistics by company (App B)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{appB}}/stats/by-company", "host": ["{{appB}}"], "path": ["stats", "by-company"] }
+      }
+    }
+  ]
+}
